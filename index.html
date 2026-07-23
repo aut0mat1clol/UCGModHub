@@ -1,0 +1,122 @@
+<!DOCTYPE html>
+<html lang="en" class="dark">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>UCG Mod Hub — CannyCat</title>
+<link rel="stylesheet" href="style.css">
+<link rel="icon" href="https://cdn.7tv.app/emote/01HAJKT5WR0004CB92YXKWKXHK/4x.avif" type="image/avif">
+</head>
+<body>
+
+<nav>
+<div class="nav-inner">
+<div class="logo" onclick="go('/')">
+<img src="https://cdn.7tv.app/emote/01HAJKT5WR0004CB92YXKWKXHK/4x.avif" alt="CannyCat" class="logo-img">
+<span class="logo-text">UCG Mod Hub</span>
+</div>
+<div class="nav-links">
+<a class="nav-link dn" id="n-up" onclick="go('/upload')">Upload</a>
+<span id="n-out"><a class="nav-link" onclick="go('/login')">Sign In</a><a class="nav-btn" onclick="go('/register')">Sign Up</a></span>
+<span id="n-in" class="dn">
+<span id="n-un" class="nav-uname"></span>
+<a class="nav-link dn" id="n-adm" onclick="go('/admin')">Admin</a>
+<button class="nav-link" onclick="logout()">Sign Out</button>
+</span>
+</div>
+</div>
+</nav>
+
+<main>
+<section id="p-home" class="page active">
+<div class="hero">
+<h1>Browse Mods</h1>
+<p>Mod Hub for Uncanny Cat Golf</p>
+</div>
+<div class="home-layout">
+<aside class="sidebar" id="sidebar">
+<div class="sb-filters">
+<h4>Tags</h4>
+<div class="tb" id="tb"></div>
+<div class="sb-sect">
+<h4>Status</h4>
+<div class="sb-status" id="sb-status"></div>
+</div>
+
+<button class="sb-clear" onclick="clr()">✕ Clear Filters</button>
+</div>
+</aside>
+<div class="home-main">
+<div class="tc-bar">
+<div class="sb"><input id="q" placeholder="Search mods..." onkeydown="if(event.key==='Enter'){document.getElementById('pg').dataset.page='1';load()}"><button onclick="document.getElementById('pg').dataset.page='1';load()">Search</button></div>
+<select id="sort" onchange="document.getElementById('pg').dataset.page='1';load()">
+<option value="downloads">Most Downloaded</option>
+<option value="newest">Most Recent</option>
+<option value="updated">Recently Updated</option>
+<option value="oldest">Oldest</option>
+<option value="name">Name (A-Z)</option>
+<option value="name-desc">Name (Z-A)</option>
+</select>
+</div>
+<div class="gi" id="gi"><span id="gi-text"></span></div>
+<div class="g" id="grid"></div>
+<div class="pg" id="pg" data-page="1"></div>
+</div>
+</div>
+</section>
+
+<section id="p-login" class="page">
+<div class="fc">
+<h2>Sign In</h2><p class="st">Sign in to UCG Mod Hub</p>
+<div class="err" id="le"></div>
+<form onsubmit="return false">
+<label>Email<input type="email" id="leml" autocomplete="email"></label>
+<label>Password<input type="password" id="lpw" autocomplete="current-password"></label>
+<button class="btn btn-w" id="lbtn" onclick="login()">Sign In</button>
+</form>
+<div class="loading dn" id="lload" style="text-align:center;padding:8px">Loading...</div>
+<p class="ff">No account? <a onclick="go('/register')">Sign Up</a></p>
+</div>
+</section>
+
+<section id="p-reg" class="page">
+<div class="fc">
+<h2>Sign Up</h2><p class="st">Create a UCG Mod Hub account</p>
+<div class="err" id="re"></div>
+<div class="ok" id="rok"></div>
+<form onsubmit="return false">
+<label>Username<input type="text" id="rn" autocomplete="username"></label>
+<label>Email<input type="email" id="reml" autocomplete="email"></label>
+<label>Password (min 6 characters)<input type="password" id="rpw" autocomplete="new-password"></label>
+<label>Confirm password<input type="password" id="rpw2" autocomplete="new-password"></label>
+<button class="btn btn-w" id="rbtn" onclick="reg()">Create Account</button>
+</form>
+<div class="loading dn" id="rload" style="text-align:center;padding:8px">Loading...</div>
+<p class="ff">Already have an account? <a onclick="go('/login')">Sign In</a></p>
+</div>
+</section>
+
+<section id="p-up" class="page">
+<div class="fc" id="up-f">
+<h2>Upload Mod</h2><p class="st">Share your mod with the community</p>
+<div class="err" id="ue"></div>
+<form onsubmit="return false">
+<label>Title<input type="text" id="ut"></label>
+<label>Version<input type="text" id="uv" value="1.0.0"></label>
+<label>Description<textarea id="ud" rows="5"></textarea></label>
+<label>Tags<div class="tag-picker" id="tag-picker"></div><input type="text" id="utg" placeholder="+ custom tag, hit Enter" style="margin-top:6px"></label>
+<label>ZIP URL<input type="url" id="uf" placeholder="https://"></label>
+<label>Screenshot URL<input type="url" id="ui" placeholder="https:// (optional)"></label>
+<button class="btn btn-w" id="upbtn" onclick="upload()">Upload Mod</button>
+</form>
+</div>
+</section>
+
+<section id="p-mod" class="page"><div id="md"></div></section>
+
+<section id="p-adm" class="page"><h2 style="margin-bottom:16px">Admin Panel</h2><div id="adm"></div></section>
+</main>
+
+<script src="app.js"></script>
+</body>
+</html>
